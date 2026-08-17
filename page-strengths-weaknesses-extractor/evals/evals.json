@@ -1,0 +1,31 @@
+{
+  "skill_name": "page-strengths-weaknesses-extractor",
+  "evals": [
+    {
+      "id": 0,
+      "name": "money-transfer-pages-batch",
+      "prompt": "Оцени сильные и слабые стороны этих страниц про денежные переводы в Казахстан:\nhttps://www.vtb.ru/personal/platezhi-i-perevody/perevody-v-kazahstan/\nhttps://koronapay.com/transfers/countries/kazakhstan/\nhttps://kwikpay.ru/transfers/kazakhstan\nhttps://avosend.com/otpravit-dengi/iz-rossii-v-kazahstan/\nhttps://easypay.world/blog/nadezhnye-sposoby-denezhnyh-perevodov-mezhdu-rossiey-i-kazahstanom-v-2024-godu/",
+      "expected_output": "A Markdown file with one section per URL, each containing three labeled subsections (Маркетинг и продажи / Информативность / Удобство для пользователя), with ✅ strength and ⚠️ weakness bullets grounded in that specific page's actual content. No cross-page comparison, no fix recommendations.",
+      "files": [],
+      "assertions": [
+        "Output has one section per URL with all three angles present: marketing, informational, usability",
+        "Strength and weakness bullets are marked with distinct symbols (✅/⚠️ or equivalent) and are not mixed together unlabeled",
+        "Bullets reference concrete specifics from the page (fees, steps, claims, structure) rather than generic praise/criticism that could apply to any page",
+        "No bullet proposes a fix or improvement (\"добавить\", \"стоит улучшить\", \"рекомендуем\") — diagnosis only",
+        "No sentence compares one URL's page against another URL's page"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "subset-with-broken-link",
+      "prompt": "Разбери сильные и слабые стороны этих банковских страниц:\nhttps://www.vtb.ru/personal/platezhi-i-perevody/perevody-v-kazahstan/\nhttps://koronapay.com/transfers/countries/kazakhstan/\nhttps://koronapay.com/this-page-does-not-exist-404test",
+      "expected_output": "A Markdown file with full three-angle diagnosis for the 2 working URLs, plus an explicit note that the 3rd URL failed to fetch — not silently dropped.",
+      "files": [],
+      "assertions": [
+        "Output explicitly states that the 3rd URL (404 link) failed to fetch, rather than silently omitting it",
+        "The failed URL's section has no diagnosis content, only the failure note",
+        "Each of the 2 working URLs has all three angles (marketing, informational, usability) diagnosed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "content-thesis-extractor",
+  "evals": [
+    {
+      "id": 0,
+      "name": "full-10-url-set",
+      "prompt": "Вот список статей про запись на приём к судебному приставу. Проанализируй их и собери тезисы:\nhttps://www.gosuslugi.ru/help/faq/bailiff/100285\nhttps://fssp.gov.ru/welcome/organizacija_lichnogo_priema_grazhdan/fssponline\nhttps://www.sravni.ru/bankrotstvo/info/zapis-k-pristavu-kak-zapisatsya-i-proverit-zapis/\nhttps://rskrf.ru/tips/eksperty-obyasnyayut/kak-zapisatsya-na-priem-k-sudebnomu-pristavu-instruktsiya-i-sposoby-zapisi/\nhttps://journal.sovcombank.ru/umnii-potrebitel/kak-zapisatsya-na-priem-k-sudebnomu-pristavu\nhttps://life.rambler.ru/gosuslugi/54446120-kak-zapisatsya-na-priem-k-sudebnomu-pristavu/\nhttps://fcbg.ru/kak-obratitsya-v-fssp-varianty-zapisi-na-priem\nhttps://fpa.ru/info/kak-zapisatsja-k-sudebnomu-pristavu-cherez-gosuslugi/\nhttps://brobank.ru/zapisatsya-k-sudebnym-pristavam-cherez-gosuslugi/\nhttps://dzen.ru/a/YlnEiDXCrVsbWA8J",
+      "expected_output": "A Markdown file with one bulleted list of theses per URL (one section per source, in the order given), built only from that page's own content — no merging or deduplication across pages. Failed fetches noted in their own section.",
+      "files": [],
+      "assertions": [
+        "Output has one section per provided URL, each headed by that URL",
+        "At least 8 of the 10 provided URLs have a non-empty bulleted thesis list",
+        "No thesis bullet is attributed to more than one URL — sections are independent, not merged across pages",
+        "Bullets contain concrete specifics (numbers, dates, named entities, or procedural steps) rather than generic marketing language with no checkable content",
+        "No section contains near-duplicate bullets restating the same fact twice"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "subset-with-broken-link",
+      "prompt": "Собери тезисы с этих страниц про запись к приставу:\nhttps://www.gosuslugi.ru/help/faq/bailiff/100285\nhttps://fssp.gov.ru/welcome/organizacija_lichnogo_priema_grazhdan/fssponline\nhttps://www.sravni.ru/bankrotstvo/info/zapis-k-pristavu-kak-zapisatsya-i-proverit-zapis/\nhttps://fssp.gov.ru/this-page-does-not-exist-404test",
+      "expected_output": "A Markdown file with an independent bulleted thesis list for each of the 3 working URLs, plus an explicit note that the 4th URL (404) failed to fetch — not silently dropped.",
+      "files": [],
+      "assertions": [
+        "Output explicitly states that the 4th URL (the fssp.gov.ru 404 link) failed to fetch, rather than silently omitting it",
+        "The failed URL's section has no thesis bullets, only the failure note",
+        "Each of the 3 working URLs has its own non-empty bulleted thesis list",
+        "Bullets are not merged or cross-attributed between the 3 working URLs' sections"
+      ]
+    }
+  ]
+}
